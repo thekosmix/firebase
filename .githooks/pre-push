@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#
+# .githooks/pre-push (firebase repository)
+#
+# STRICT INTEGRITY GATE:
+# Prevents pushing changes to firebase.json that break Digital Asset Links (assetlinks.json)
+# or Trusted Web Activity (TWA) verification for kids-scroll.
+#
+
+set -e
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+KIDS_SCROLL_DIR="$REPO_DIR/kids-scroll"
+
+if [ -f "$KIDS_SCROLL_DIR/tests/static/check-assetlinks-integrity.js" ]; then
+  echo "🛡️  [firebase pre-push] Running Digital Asset Links & TWA Integrity Gate..."
+  node "$KIDS_SCROLL_DIR/tests/static/check-assetlinks-integrity.js"
+  EXIT_CODE=$?
+  if [ $EXIT_CODE -ne 0 ]; then
+    echo "❌ [firebase pre-push] Digital Asset Links integrity check failed!"
+    echo "🚫 Aborting push! firebase.json configuration breaks Android Play Store TWA verification."
+    exit 1
+  fi
+fi
+
+exit 0
