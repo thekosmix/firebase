@@ -113,6 +113,13 @@
           "destination": "/.well-known/assetlinks.json"
         }
       ],
+      "redirects": [
+        {
+          "source": "/api/search",
+          "destination": "https://mcp.offlinekidsgames.com/api/search",
+          "type": 307
+        }
+      ],
       "ignore": [
         "firebase.json",
         "**/.git",
@@ -134,6 +141,8 @@
         "app/**",
         "**/parental-app/**",
         "parental-app/**",
+        "**/mcp-server/**",
+        "mcp-server/**",
         "**/guideline/**",
         "**/scripts/**",
         "**/app-stores/**",
@@ -214,6 +223,15 @@
             {
               "key": "Cache-Control",
               "value": "public, max-age=604800, stale-while-revalidate=604800"
+            }
+          ]
+        },
+        {
+          "source": "/",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=0, s-maxage=86400, must-revalidate"
             }
           ]
         },
@@ -310,6 +328,44 @@
               "value": "no-cache, no-store, must-revalidate"
             }
           ]
+        },
+        {
+          "source": "/.well-known/mcp.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, OPTIONS"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ]
+        },
+        {
+          "source": "/llms*.txt",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ]
         }
       ]
     },
@@ -332,7 +388,9 @@
         "GEMINI.md",
         "README.md",
         "nanobanana.txt",
-        "**/app/**"
+        "**/app/**",
+        "assets/**",
+        "**/assets/**"
       ],
       "headers": [
         {
