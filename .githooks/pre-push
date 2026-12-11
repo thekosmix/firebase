@@ -23,4 +23,13 @@ if [ -f "$KIDS_SCROLL_DIR/tests/static/check-assetlinks-integrity.js" ]; then
   fi
 fi
 
+if [ -f "$KIDS_SCROLL_DIR/tests/static/check-security-leaks.js" ]; then
+  echo "🔒 [firebase pre-push] Running Firebase Deploy-Leak & Secret Guardrail..."
+  node "$KIDS_SCROLL_DIR/tests/static/check-security-leaks.js" --repo "$REPO_DIR" --all --firebase-audit
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks detect --source "$REPO_DIR" --redact --no-banner --config "$REPO_DIR/.gitleaks.toml"
+fi
+
 exit 0

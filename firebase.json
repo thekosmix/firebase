@@ -126,6 +126,7 @@
         "**/.git/**",
         "**/.githooks",
         "**/.githooks/**",
+        "**/.gitleaks.toml",
         "**/.github",
         "**/.github/**",
         "**/.antigravitycli",
@@ -179,8 +180,21 @@
         "video.txt",
         "LICENSE",
         "**/.env*",
+        "**/.well-known/appspecific",
+        "**/.well-known/appspecific/**",
+        "**/.vscode",
+        "**/.vscode/**",
+        "**/.npmrc",
+        "**/.netrc",
         "**/*.key",
         "**/*.pem",
+        "**/*.keystore",
+        "**/*.jks",
+        "**/*.p12",
+        "**/*.pfx",
+        "**/*.bak",
+        "**/*.sqlite",
+        "**/*.db",
         "GEMINI.md",
         "README.md",
         "SCRIPTS.md"
@@ -200,6 +214,18 @@
             {
               "key": "Referrer-Policy",
               "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000; includeSubDomains; preload"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://mcp.offlinekidsgames.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://analytics.ahrefs.com; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
             }
           ]
         },
@@ -388,6 +414,14 @@
         ".git/**",
         ".gitignore",
         ".project",
+        "**/.env*",
+        "**/credentials/**",
+        "**/.auth/**",
+        "**/.well-known/appspecific/**",
+        "**/*.key",
+        "**/*.pem",
+        "**/*.keystore",
+        "**/*.jks",
         "QWEN.md",
         "GEMINI.md",
         "README.md",
@@ -442,6 +476,13 @@
         ".git/**",
         ".gitignore",
         ".project",
+        "**/.env*",
+        "**/credentials/**",
+        "**/.auth/**",
+        "**/*.key",
+        "**/*.pem",
+        "**/*.keystore",
+        "**/*.jks",
         "QWEN.md",
         "GEMINI.md",
         "README.md",
