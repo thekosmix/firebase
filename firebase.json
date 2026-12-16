@@ -75,16 +75,20 @@
       "ignore": [
         "firebase.json",
         "**/.*",
+        "**/.agents",
+        "**/.agents/**",
+        "**/.well-known/appspecific/**",
         "**/node_modules/**",
         ".git/**",
         ".gitignore",
         ".project",
+        "CNAME",
         "QWEN.md",
         "GEMINI.md"
       ],
       "headers": [
         {
-          "source": "**/*.@(jpg|jpeg|gif|png|webp|svg)",
+          "source": "**/*.@(jpg|jpeg|gif|png|webp|svg|ico)",
           "headers": [
             {
               "key": "Cache-Control",
@@ -93,11 +97,46 @@
           ]
         },
         {
-          "source": "**/*.@(js|css|html)",
+          "source": "**/*.@(js|css)",
           "headers": [
             {
               "key": "Cache-Control",
-              "value": "public, max-age=604800, immutable"
+              "value": "public, max-age=604800, stale-while-revalidate=604800"
+            }
+          ]
+        },
+        {
+          "source": "/",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=0, s-maxage=86400, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=0, s-maxage=86400, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/llms*.txt",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
             }
           ]
         }
@@ -105,7 +144,7 @@
     },
     {
       "site": "kids-scroll",
-      "public": "kids-scroll",
+      "public": "kids-scroll/dist",
       "appAssociation": "NONE",
       "rewrites": [
         {
@@ -139,53 +178,28 @@
         "**/.auth/**",
         "**/.gitignore",
         "**/.project",
-        "**/node_modules/**",
-        "**/app/**",
-        "app/**",
-        "**/parental-app/**",
-        "parental-app/**",
-        "**/mcp-server/**",
-        "mcp-server/**",
-        "**/.wrangler/**",
-        "**/guideline/**",
-        "**/scripts/**",
-        "**/app-stores/**",
-        "**/credentials/**",
-        "credentials/**",
-        "**/data/**",
-        "data/**",
-        "**/bundles/**",
-        "bundles/**",
-        "**/esp32/**",
-        "esp32/**",
-        "**/promotions/**",
-        "promotions/**",
-        "**/scratch/**",
-        "scratch/**",
-        "**/tests/**",
-        "tests/**",
-        "**/playwright-report/**",
-        "**/test-results/**",
-        "playwright.config.js",
-        "package.json",
-        "package-lock.json",
-        "server.json",
-        "**/*.zip",
-        "**/*.log",
-        "**/.DS_Store",
-        "**/*.md",
-        "nanobanana.txt",
-        "reviews.txt",
-        "parental-app-reviews.txt",
-        "video.txt",
-        "LICENSE",
-        "**/.env*",
-        "**/.well-known/appspecific",
-        "**/.well-known/appspecific/**",
         "**/.vscode",
         "**/.vscode/**",
         "**/.npmrc",
         "**/.netrc",
+        "**/.env*",
+        "**/.DS_Store",
+        "**/.well-known/appspecific",
+        "**/.well-known/appspecific/**",
+        "**/node_modules/**",
+        "**/app/**",
+        "**/parental-app/**",
+        "**/credentials/**",
+        "**/scripts/**",
+        "**/bundles/**",
+        "**/esp32/**",
+        "**/tests/**",
+        "**/data/drive-media-metadata.json",
+        "**/data/reports/**",
+        "**/data/social-media-history.json",
+        "**/data/weekly-social-plan.json",
+        "**/*.zip",
+        "**/*.log",
         "**/*.key",
         "**/*.pem",
         "**/*.keystore",
@@ -194,10 +208,7 @@
         "**/*.pfx",
         "**/*.bak",
         "**/*.sqlite",
-        "**/*.db",
-        "GEMINI.md",
-        "README.md",
-        "SCRIPTS.md"
+        "**/*.db"
       ],
       "headers": [
         {
@@ -257,6 +268,15 @@
           ]
         },
         {
+          "source": "/assets/dist/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=31536000, immutable"
+            }
+          ]
+        },
+        {
           "source": "/",
           "headers": [
             {
@@ -284,7 +304,7 @@
           ]
         },
         {
-          "source": "service-worker.js",
+          "source": "/service-worker.js",
           "headers": [
             {
               "key": "Cache-Control",
