@@ -157,6 +157,26 @@
           "source": "/api/search",
           "destination": "https://mcp.offlinekidsgames.com/api/search",
           "type": 307
+        },
+        {
+          "source": "/about.html",
+          "destination": "/pages/about.html",
+          "type": 301
+        },
+        {
+          "source": "/contact.html",
+          "destination": "/pages/contact.html",
+          "type": 301
+        },
+        {
+          "source": "/privacy-policy.html",
+          "destination": "/pages/privacy-policy.html",
+          "type": 301
+        },
+        {
+          "source": "/terms-conditions.html",
+          "destination": "/pages/terms-conditions.html",
+          "type": 301
         }
       ],
       "ignore": [

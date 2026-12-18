@@ -1,2 +1,29 @@
+# Dependencies & Firebase local cache
 /functions/node_modules/
 .firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Secrets, Keys & Local Config (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+.runtimeconfig.json
+config.local.json
+credentials/
+.auth/
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*service-account*.json
+*client_secret*.json
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
